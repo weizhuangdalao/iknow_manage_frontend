@@ -1,0 +1,64 @@
+/* ---------- 账户列表 ---------- */
+/* 后端暂不返回 avatar 时用首字占位，避免出现破图 */
+.acc-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(94, 234, 212, 0.24));
+  color: #0f5c55;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.acc-avatar-img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 账户名做成链接式入口，点一下就是查看详情 */
+.acc-name.ant-btn {
+  height: auto;
+  padding: 0;
+  color: #0f766e;
+  font-weight: 500;
+}
+
+.acc-name.ant-btn:hover {
+  color: #0d9488;
+  text-decoration: underline;
+}
+
+.acc-upload-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: #5c7a75;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.acc-upload-btn:hover,
+.acc-upload-btn:focus-visible {
+  color: #0f766e;
+}
+
+/* 手机上表单字段较多，把高度收进视口，表单内部滚动，标题与底部按钮常驻 */
+@media (max-width: 640px) {
+  .acc-modal .ant-modal-body {
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+  }
+}
+

@@ -1,16 +1,14 @@
-// 主布局
+// 主布局（未登录）
 import { Outlet } from "react-router";
-import React from "react"
-interface Props {
-    children?: React.ReactNode
-}
+import "./AuthLayout.css";
 
-const AuthLayout: React.FC<Props> = () => {
-    return (
-    <div className="flex justify-center items-center h-screen bg-gradient-to-br from-[#555A61] via-[#B4765D] to-[#712017]">
-        <Outlet />
+const AuthLayout = () => {
+  return (
+    <div className="auth-root">
+      <div className="auth-aurora" aria-hidden="true" />
+      <Outlet />
     </div>
-)
-}
+  );
+};
 
 export default AuthLayout;

@@ -1,16 +1,17 @@
 import { Suspense } from "react";
 import type { ReactElement } from "react";
-import { Routes, Route } from "react-router"; // Navigate
+import { Routes, Route } from "react-router";
 import { publicRoutes, privateRoutes } from "./routes";
 import Loading from "@/components/Loading";
 
 interface Meta {
   title: string;
-  // requiresAuth?: boolean;
 }
 
 interface RouteConfig {
-  path: string;
+  path?: string;
+  /** index 路由匹配父路径本身（如 /home、/），不能再带 path */
+  index?: boolean;
   element: ReactElement;
   meta?: Meta;
   children?: RouteConfig[];
@@ -18,11 +19,11 @@ interface RouteConfig {
 
 // 渲染路由组件
 const renderRoutes = (routes: RouteConfig[]): ReactElement[] => {
-  return routes.map((route) => {
+  return routes.map((route, i) => {
     if (route.children) {
       return (
         <Route
-          key={route.path}
+          key={route.path ?? `group-${i}`}
           path={route.path}
           element={route.element}
         >
@@ -31,9 +32,13 @@ const renderRoutes = (routes: RouteConfig[]): ReactElement[] => {
       );
     }
 
+    if (route.index) {
+      return <Route key={`index-${i}`} index element={route.element} />;
+    }
+
     return (
       <Route
-        key={route.path}
+        key={route.path ?? `leaf-${i}`}
         path={route.path}
         element={route.element}
       />

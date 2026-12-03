@@ -2,19 +2,20 @@ import React from "react";
 import { Outlet } from "react-router";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import "./BasicLayout.css";
 
 interface Props {
   children?: React.ReactNode;
 }
 const BasicLayout: React.FC<Props> = () => {
   return (
-    <div className="flex min-h-[100vh]">
+    <div className="bl-root">
       <Sidebar />
-      <div className="w-full flex flex-col">
+      <div className="bl-main">
         <Header />
-        <div className="maoboli p-4 flex-1 mb-3">
+        <main className="bl-panel">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   );

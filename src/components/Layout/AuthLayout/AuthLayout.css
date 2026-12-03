@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/* AuthLayout — 深墨绿底 + 极光氛围，登录页在它之上叠粒子层 */
+.auth-root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: "Noto Sans SC", "Space Grotesk", "PingFang SC", sans-serif;
+  background: radial-gradient(115% 75% at 50% -14%, #0f3a35 0%, #08211f 44%, #04100f 100%);
+}
+
+/* 极光光斑：缓慢漂移，给深色底一点纵深（不用纯色平铺） */
+.auth-aurora {
+  position: absolute;
+  inset: -18%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 32% at 18% 24%, rgba(45, 212, 191, 0.22), transparent 66%),
+    radial-gradient(34% 30% at 84% 74%, rgba(13, 148, 136, 0.24), transparent 68%),
+    radial-gradient(30% 26% at 64% 6%, rgba(94, 234, 212, 0.12), transparent 72%);
+  filter: blur(26px);
+  animation: auth-aurora-drift 24s ease-in-out infinite alternate;
+}
+
+/* 极淡网格：暗示"控制台"的秩序感 */
+.auth-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 214, 203, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 214, 203, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(72% 62% at 50% 42%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(72% 62% at 50% 42%, #000 0%, transparent 82%);
+}
+
+/* 暗角：把视线收向卡片 */
+.auth-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 50%, transparent 40%, rgba(2, 10, 9, 0.62) 100%);
+}
+
+@keyframes auth-aurora-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-aurora {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-root {
+    padding: 18px;
+  }
+}

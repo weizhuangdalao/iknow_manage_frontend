@@ -1,13 +1,50 @@
 import axios from 'axios'
+import type { AxiosError } from 'axios'
 import { LocalStorageUtil } from "@/utils";
+import { AuthService } from "@/services";
+
+declare module 'axios' {
+  interface InternalAxiosRequestConfig {
+    _retried?: boolean
+  }
+}
+
+function clearTokens() {
+  LocalStorageUtil.remove('token')
+  LocalStorageUtil.remove('refreshToken')
+}
+function redirectToLogin() {
+  window.location.href = '/login'
+}
+
+let refreshPromise: Promise<string | undefined> | null = null
+
+const refreshAccessToken = async () => {
+  if (!refreshPromise) {
+      refreshPromise = AuthService.refreshToken().then((response) => {
+        const { code, data } = response
+        if (code === 200) {
+          LocalStorageUtil.set('token', data.access_token)
+          return data.access_token
+        }
+      }).catch((error) => {
+        clearTokens()
+        redirectToLogin()
+        throw error
+      }).finally(() => {
+        refreshPromise = null
+      })
+  }
+  return refreshPromise
+
+}
 
 const axiosInstance = axios.create({
-//   baseURL: import.meta.env.VITE_API_URL,
+  //   baseURL: import.meta.env.VITE_API_URL,
   baseURL: '/api/v1',
   timeout: parseInt(import.meta.env.VITE_API_TIMEOUT),
   headers: {
     'Content-Type': 'application/json',
-    // 其他默认 headers
   }
 })
 
@@ -15,9 +52,8 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   (config) => {
     console.log("请求拦截器", config)
-    // 在发送请求前做些什么，例如添加 token
     const token = LocalStorageUtil.get('token')
-    if (token) {
+    if (token && !config.headers.Authorization) {
       config.headers.Authorization = `Bearer ${token}`
     }
     return config
@@ -28,20 +64,39 @@ axiosInstance.interceptors.request.use(
   }
 )
 
+interface ResponseError {
+  detail: string,
+  status: number,
+  title: string,
+  type: string
+}
+
 // 响应拦截器
 axiosInstance.interceptors.response.use(
   (response) => {
-    // 对响应数据做点什么
     return response.data
   },
-  (error) => {
-    // 对响应错误做点什么
-    // if (error.response?.status === 401) {
-    //   // 处理未授权错误
-    //   window.location.href = '/login'
-    // }
+  async (error: AxiosError<ResponseError>) => {
+    const { response, config } = error
+    if (!response || !config) return Promise.reject(error)
+
+    const { type } = response.data
+    console.log("响应拦截器", error)
+    // 处理 access_token_expired 用户令牌过期错误
+    if (type === 'access_token_expired' && !config._retried) {
+      config._retried = true;      // 防止死循环
+      const newToken = await refreshAccessToken();
+
+      config.headers.Authorization = `Bearer ${newToken}`;
+      return axiosInstance(config);
+    }
+    // 处理刷新令牌过期错误
+    if (type === 'refresh_token_expired') {
+      clearTokens()
+      redirectToLogin()
+    }
     return Promise.reject(error)
   }
 )
 
-export default axiosInstance
+export default axiosInstance;
