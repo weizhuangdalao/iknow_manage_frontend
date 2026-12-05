@@ -1,29 +1,82 @@
 import axiosInstance from "../axiosInstance";
+import type { ResponseSuccess } from "@/types";
+
+/** 博客行（后端 BlogRead）。id 是 UUID 字符串，不是自增数字 */
+export interface BlogItem {
+  id: string;
+  title: string;
+  summary: string | null;
+  content: string;
+  type: number | null;
+  is_published: boolean;
+  published_at: string | null;
+  author_id: number | null;
+  /** 关联的标签 id */
+  tags: number[] | null;
+  created_at: string;
+  updated_at: string;
+}
+
+/** 查询条件（后端 BlogSearch）。title 为模糊匹配，分页字段是 page_size */
+export interface BlogQuery {
+  title?: string;
+  type?: number;
+  is_published?: boolean;
+  page: number;
+  page_size: number;
+}
+
+/** 分页结果（后端 BlogPage） */
+export interface BlogPage {
+  list: BlogItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  pages: number;
+}
+
+/** 新增 / 编辑提交体（后端 BlogCreateAndUpdate） */
+export interface BlogPayload {
+  title: string;
+  summary?: string | null;
+  content: string;
+  type?: number | null;
+  is_published: boolean;
+  tags: number[] | null;
+}
 
 export class BlogService {
   //列表
-  static async getBlogList(params: object): Promise<object> {
-    const response = await axiosInstance.get("/blog", { params });
-    return response;
+  static async getBlogList(data: BlogQuery): Promise<ResponseSuccess<BlogPage>> {
+    return axiosInstance.post<unknown, ResponseSuccess<BlogPage>>(
+      "/blogs/list",
+      data,
+    );
   }
-  //添加博客
-  static async addBlog(data: object): Promise<{code: number; message: string, data?: object}> {
-    const response: {code: number; message: string, data?: object} = await axiosInstance.post("/blog", data);
-    return response;
-  }
+
   //获取单个详情
-  static async getBlogDetail(id: string): Promise<{code: number; data?: object}> {
-    const response: {code: number; data?: object} = await axiosInstance.get(`/blog/${id}`);
-    return response;
+  static async getBlogDetail(id: string): Promise<ResponseSuccess<BlogItem>> {
+    return axiosInstance.get<unknown, ResponseSuccess<BlogItem>>(`/blogs/${id}`);
   }
-  //修改
-  static async updateBlog(id: string, data: object): Promise<{code: number; message: string}> {
-    const response: {code: number; message: string} = await axiosInstance.put(`/blog/${id}`, data);
-    return response;
+
+  //新增（后端返回 201）
+  static async addBlog(data: BlogPayload): Promise<ResponseSuccess<BlogItem>> {
+    return axiosInstance.post<unknown, ResponseSuccess<BlogItem>>("/blogs", data);
   }
+
+  //修改（后端是 PATCH，不是 PUT）
+  static async updateBlog(
+    id: string,
+    data: BlogPayload,
+  ): Promise<ResponseSuccess<BlogItem>> {
+    return axiosInstance.patch<unknown, ResponseSuccess<BlogItem>>(
+      `/blogs/${id}`,
+      data,
+    );
+  }
+
   //删除
-  static async deleteBlog(id: number): Promise<{code: number; message: string}> {
-    const response: {code: number; message: string} = await axiosInstance.delete(`/blog/${id}`);
-    return response;
+  static async deleteBlog(id: string): Promise<ResponseSuccess<null>> {
+    return axiosInstance.delete<unknown, ResponseSuccess<null>>(`/blogs/${id}`);
   }
 }

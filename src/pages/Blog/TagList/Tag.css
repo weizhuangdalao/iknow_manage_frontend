@@ -1,0 +1,110 @@
+/* ---------- 博客标签列表 ---------- */
+.tag-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tag-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tag-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag-search {
+  width: 260px;
+}
+
+.tag-total {
+  margin-right: 4px;
+  color: #5c7a75;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 标签名做成胶囊，比纯文本更符合「标签」的心智 */
+.tag-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid rgba(13, 148, 136, 0.18);
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.08);
+  color: #0f5c55;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tag-desc {
+  display: -webkit-box;
+  color: #4a6660;
+  font-size: 13px;
+  line-height: 20px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  word-break: break-word;
+}
+
+.tag-desc--empty {
+  color: #9db3ae;
+}
+
+/* 空态：给出下一步动作，而不是只留一片空白 */
+.tag-page .ant-table-placeholder {
+  padding: 0;
+}
+
+.tag-empty {
+  padding: 44px 12px;
+  text-align: center;
+}
+
+.tag-empty-icon {
+  color: rgba(13, 148, 136, 0.4);
+  font-size: 30px;
+}
+
+.tag-empty-title {
+  margin: 10px 0 4px;
+  color: #1f3633;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tag-empty-hint {
+  margin: 0 0 14px;
+  color: #6b8781;
+  font-size: 13.5px;
+}
+
+@media (max-width: 640px) {
+  .tag-search {
+    width: 100%;
+  }
+
+  .tag-toolbar-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .tag-total {
+    margin-right: auto;
+  }
+}

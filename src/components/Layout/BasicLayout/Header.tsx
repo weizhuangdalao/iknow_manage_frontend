@@ -6,7 +6,9 @@ import { AuthService } from "@/services/apis/authService";
 const TITLES: Record<string, { section: string; page: string }> = {
   "/home": { section: "", page: "工作台首页" },
   "/blog/blogList": { section: "博客管理", page: "博客列表" },
-  "/blog/blogInfo": { section: "博客管理", page: "博客详情" },
+  // 新建和编辑共用同一个路由，所以这里用中性文案
+  "/blog/blogInfo": { section: "博客管理", page: "文章编辑" },
+  "/blog/tagList": { section: "博客管理", page: "博客标签" },
   "/assets/assetsList": { section: "资源管理", page: "资源列表" },
   "/system/accountList": { section: "系统管理", page: "用户列表" },
   "/system/roleList": { section: "系统管理", page: "角色管理" },

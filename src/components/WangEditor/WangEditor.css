@@ -1,0 +1,105 @@
+/* ---------- WangEditor 通用外框 ---------- */
+/* 高度由内联 style 给到最外层，这里用 flex 让编辑区吃掉工具栏剩下的高度，
+   否则 .w-e-text-container 的 height:100% 会连工具栏一起算，底部被裁掉 */
+.my-editor {
+  --w-e-textarea-bg-color: #fff;
+  --w-e-textarea-color: #2f4a45;
+  --w-e-textarea-border-color: rgba(15, 118, 110, 0.16);
+  --w-e-textarea-slight-border-color: rgba(15, 118, 110, 0.12);
+  --w-e-textarea-slight-color: #b3c6c1;
+  --w-e-textarea-slight-bg-color: rgba(13, 148, 136, 0.06);
+  --w-e-textarea-selected-border-color: rgba(13, 148, 136, 0.45);
+  --w-e-textarea-handler-bg-color: #0d9488;
+  --w-e-toolbar-color: #4f6b66;
+  --w-e-toolbar-bg-color: #fff;
+  --w-e-toolbar-active-color: #0f766e;
+  --w-e-toolbar-active-bg-color: rgba(13, 148, 136, 0.1);
+  --w-e-toolbar-disabled-color: #c3d3cf;
+  --w-e-toolbar-border-color: rgba(15, 118, 110, 0.12);
+  --w-e-modal-button-bg-color: #fafafa;
+  --w-e-modal-button-border-color: #d9d9d9;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(15, 118, 110, 0.14);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.my-editor__toolbar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.my-editor__toolbar {
+  border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+  background: rgba(13, 148, 136, 0.03);
+}
+
+.my-editor .w-e-toolbar {
+  border: 0;
+}
+
+.my-editor .w-e-text-container {
+  border: 0;
+}
+
+.my-editor .w-e-text-container [data-slate-editor] {
+  padding: 10px 12px;
+}
+
+.my-editor .w-e-text-placeholder {
+  left: 12px;
+  top: 19px;
+  color: #b3c6c1;
+  font-style: normal;
+}
+
+/* 窄屏工具栏默认会折成五六行，把正文挤没了 —— 改成单行横向滚动 */
+@media (max-width: 640px) {
+  .my-editor__toolbar {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .my-editor__toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 右侧渐隐，提示工具栏还能横向滑 */
+  .my-editor__toolbar-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 72%);
+    pointer-events: none;
+  }
+
+  .my-editor .w-e-toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .my-editor .w-e-bar {
+    padding: 0 6px;
+  }
+
+  .my-editor .w-e-bar-item {
+    height: 34px;
+  }
+
+  .my-editor .w-e-bar-item button {
+    height: 28px;
+    padding: 0 6px;
+  }
+
+  .my-editor .w-e-bar-divider {
+    height: 18px;
+    margin: 8px 3px;
+  }
+}

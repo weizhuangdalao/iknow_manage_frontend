@@ -1,0 +1,315 @@
+/* ---------- 博客编辑 / 新建 ---------- */
+.blog-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.blog-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.blog-back {
+  padding-inline: 6px;
+  color: #5c7a75;
+  font-size: 13px;
+}
+
+.blog-back:hover {
+  color: #0f766e;
+}
+
+.blog-editor-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.blog-editor-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  color: #6b8781;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-editor-loading {
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(15, 118, 110, 0.1);
+}
+
+.blog-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* 写作区做成「纸张」，标题、摘要、正文在同一张纸上，减少视觉分割 */
+.blog-paper {
+  padding: 28px 32px 18px;
+  border: 1px solid rgba(15, 118, 110, 0.1);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(23, 62, 56, 0.04),
+    0 12px 32px -20px rgba(23, 62, 56, 0.28);
+  min-width: 0;
+}
+
+.blog-paper .ant-form-item {
+  margin-bottom: 10px;
+}
+
+/* 注意：antd v5 的样式是运行时注入到 head 末尾的，
+   同特异性的单类选择器会被它覆盖（textarea 的 min-height 就吃过这个亏），
+   所以这里统一加 .blog-paper 前缀把优先级抬上去 */
+.blog-paper .blog-title-input {
+  padding: 0;
+  color: #16302c;
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.blog-paper .blog-title-input::placeholder {
+  color: #c0d2cd;
+  font-weight: 600;
+}
+
+.blog-summary-item {
+  margin-bottom: 6px;
+}
+
+.blog-paper .blog-summary-item textarea,
+.blog-paper .blog-summary-input textarea {
+  padding: 0;
+  color: #566f6a;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.blog-paper .ant-input-data-count {
+  bottom: -16px;
+  color: #a8bcb7;
+  font-size: 11.5px;
+  inset-inline-end: 0;
+}
+
+.blog-paper-divider {
+  height: 1px;
+  margin: 16px 0 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 118, 110, 0.16),
+    rgba(15, 118, 110, 0.04) 60%,
+    transparent
+  );
+}
+
+.blog-content-item {
+  margin-bottom: 8px;
+}
+
+.blog-paper .blog-content-item .ant-form-item-extra {
+  margin-top: 6px;
+  color: #a8bcb7;
+  font-size: 11.5px;
+}
+
+/* 富文本编辑区融进「纸张」：去掉外框，只留工具栏下方一条虚线分割 */
+.blog-paper .blog-content-editor {
+  --my-editor-height: clamp(420px, 56vh, 760px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.blog-paper .blog-content-editor .my-editor__toolbar {
+  padding: 0;
+  border-bottom: 1px dashed rgba(15, 118, 110, 0.16);
+  background: transparent;
+}
+
+.blog-paper .blog-content-editor .w-e-toolbar {
+  padding-left: 0;
+  background: transparent;
+}
+
+.blog-paper .blog-content-editor .w-e-text-container [data-slate-editor] {
+  padding: 14px 0 0;
+  color: #2f4a45;
+  font-size: 14.5px;
+  line-height: 1.95;
+}
+
+/* 编辑器自带 placeholder 是相对 .w-e-text-container 定位的，
+   正文左内边距已归零，这里同步贴齐 */
+.blog-paper .blog-content-editor .w-e-text-placeholder {
+  left: 0;
+  top: 20px;
+  color: #b3c6c1;
+  font-style: normal;
+}
+
+.blog-paper-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(15, 118, 110, 0.14);
+  color: #8aa39e;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-paper-foot-tip {
+  color: #a8bcb7;
+}
+
+/* ---------- 右侧设置栏 ---------- */
+.blog-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.blog-side-card {
+  padding: 16px 16px 6px;
+  border: 1px solid rgba(15, 118, 110, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.blog-side-title {
+  margin: 0 0 12px;
+  color: #3f5a55;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.blog-side-card .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.blog-side-card .ant-form-item-label > label {
+  color: #5c7a75;
+  font-size: 12.5px;
+}
+
+.blog-side-card .ant-form-item-extra {
+  margin-top: 4px;
+  color: #9db3ae;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.blog-side-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0 12px;
+  border-top: 1px dashed rgba(15, 118, 110, 0.12);
+  color: #9db3ae;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-side-card--hint {
+  padding-bottom: 14px;
+  background: rgba(13, 148, 136, 0.035);
+}
+
+.blog-side-list {
+  margin: 0;
+  padding-left: 16px;
+  color: #5c7a75;
+  font-size: 12.5px;
+  line-height: 1.95;
+}
+
+.blog-side-list li::marker {
+  color: rgba(13, 148, 136, 0.5);
+}
+
+.blog-side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+.blog-side-tags .blog-tag {
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.08);
+  color: #0f5c55;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+@media (max-width: 1100px) {
+  .blog-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .blog-side-card {
+    flex: 1 1 240px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-paper {
+    padding: 20px 18px 14px;
+    border-radius: 14px;
+  }
+
+  .blog-paper .blog-title-input {
+    font-size: 20px;
+  }
+
+  .blog-paper .blog-content-editor {
+    --my-editor-height: 62vh;
+  }
+
+  .blog-editor-head {
+    align-items: flex-start;
+  }
+
+  .blog-editor-head-right {
+    /* 让「返回列表」和两个按钮尽量排在同一行，挤不下才换行 */
+    width: auto;
+    gap: 6px;
+  }
+
+  .blog-editor-head-right .ant-btn {
+    padding-inline: 10px;
+  }
+
+  .blog-editor-state {
+    display: none;
+  }
+
+  .blog-side {
+    flex-direction: column;
+  }
+}

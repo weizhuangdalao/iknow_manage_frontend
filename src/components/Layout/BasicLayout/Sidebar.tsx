@@ -71,7 +71,10 @@ const MENU: Group[] = [
     key: "/blog",
     label: "博客管理",
     icon: ICON.blog,
-    children: [{ label: "博客列表", key: "/blog/blogList" }],
+    children: [
+      { label: "博客列表", key: "/blog/blogList" },
+      { label: "博客标签", key: "/blog/tagList" },
+    ],
   },
   {
     key: "/assets",

@@ -11,6 +11,7 @@ const BasicLayout = lazy(() => import("@/components/Layout/BasicLayout"));
 // 博客管理
 const BlogList = lazy(() => import("@/pages/Blog/BlogList"));
 const BlogInfo = lazy(() => import("@/pages/Blog/BlogInfo"));
+const BlogTagList = lazy(() => import("@/pages/Blog/TagList"));
 // 资源管理
 const AssetsList = lazy(() => import("@/pages/Assets/AssetsList"));
 // 系统管理
@@ -84,6 +85,13 @@ export const privateRoutes = [
         element: <BlogInfo />,
         meta: {
           title: "添加博客",
+        },
+      },
+      {
+        path: "tagList",
+        element: <BlogTagList />,
+        meta: {
+          title: "博客标签",
         },
       },
     ],

@@ -91,7 +91,7 @@ axiosInstance.interceptors.response.use(
       return axiosInstance(config);
     }
     // 处理刷新令牌过期错误
-    if (type === 'refresh_token_expired') {
+    if (['refresh_token_expired', 'access_token_invalid'].includes(type)) {
       clearTokens()
       redirectToLogin()
     }
