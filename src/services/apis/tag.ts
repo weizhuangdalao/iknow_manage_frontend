@@ -5,8 +5,8 @@ import type { ResponseSuccess } from "@/types";
 export interface TagItem {
   id: number;
   title: string;
-  sub_title: string;
-  description: string;
+  sub_title?: string;
+  description?: string;
   created_at: string;
   updated_at: string;
 }
@@ -40,6 +40,13 @@ export class TagService {
     return axiosInstance.post<unknown, ResponseSuccess<TagPage>>(
       "/tag/list",
       data,
+    );
+  }
+
+  // 所有
+  static async getAllTags(): Promise<ResponseSuccess<TagItem[]>> {
+    return axiosInstance.get<unknown, ResponseSuccess<TagItem[]>>(
+      "/tag",
     );
   }
 

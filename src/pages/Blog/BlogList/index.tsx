@@ -36,6 +36,8 @@ const BlogList = () => {
   const [dataSource, setDataSource] = useState<BlogItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [keyword, setKeyword] = useState("");
+  const [tagOptions, setTagOptions] = useState<{ label: string; value: number }[]>([]);
+  const [selectedTags, setSelectedTags] = useState<number[]>([]);
   const [publishFilter, setPublishFilter] = useState<PublishFilter>("all");
   const [pagination, setPagination] = useState({
     current: 1,
@@ -48,11 +50,12 @@ const BlogList = () => {
 
   const fetchData = useCallback(
     async (
-      opts: { page?: number; keyword?: string; filter?: PublishFilter } = {},
+      opts: { page?: number; keyword?: string; filter?: PublishFilter; tags?: number[] } = {},
     ) => {
       const page = opts.page ?? 1;
       const kw = (opts.keyword ?? "").trim();
       const filter = opts.filter ?? "all";
+      const tags = opts.tags ?? [];
       setLoading(true);
       try {
         const res = await BlogService.getBlogList({
@@ -61,6 +64,7 @@ const BlogList = () => {
           // 空串会让后端做一次无效的 LIKE '%%'，无关键词时干脆不传
           ...(kw ? { title: kw } : {}),
           ...(filter === "all" ? {} : { is_published: filter === "published" }),
+          ...(tags.length ? { tag_ids: tags } : {}),
         });
         if (res.code === 200) {
           setDataSource(res.data?.list ?? []);
@@ -85,13 +89,14 @@ const BlogList = () => {
   // 标签一次拉全量，用于把 tags 里的 id 还原成名字
   const fetchTags = useCallback(async () => {
     try {
-      const res = await TagService.getTagList({ page: 1, page_size: 200 });
+      const res = await TagService.getAllTags();
       if (res.code === 200) {
         const map: Record<number, string> = {};
-        (res.data?.list ?? []).forEach((tag) => {
+        (res.data ?? []).forEach((tag) => {
           map[tag.id] = tag.title;
         });
         setTagNames(map);
+        setTagOptions((res.data ?? []).map(item => ({ label: item.title, value: item.id })));
       }
     } catch {
       // 标签拉取失败不影响列表主流程，退化成 #id
@@ -110,21 +115,24 @@ const BlogList = () => {
 
   // 输入即搜，防抖 400ms，避免每个字符打一次请求
   const searchRef = useRef(
-    debounce((value: string, filter: PublishFilter) => {
-      void fetchData({ page: 1, keyword: value, filter });
+    debounce((value: string) => {
+      void fetchData({ page: 1, keyword: value });
     }, 400),
   );
   useEffect(() => () => searchRef.current.cancel(), []);
 
   const handleKeywordChange = (value: string) => {
     setKeyword(value);
-    searchRef.current(value, publishFilter);
+    searchRef.current(value);
   };
 
   const handleFilterChange = (value: PublishFilter) => {
-    searchRef.current.cancel();
     setPublishFilter(value);
-    void fetchData({ page: 1, keyword, filter: value });
+    void fetchData({ page: 1, keyword, filter: value, tags: selectedTags });
+  };
+  const handleTagChange = (value: number[]) => {
+    setSelectedTags(value);
+    void fetchData({ page: 1, keyword, filter: publishFilter, tags: value });
   };
 
   const handleRefresh = () => {
@@ -185,6 +193,15 @@ const BlogList = () => {
             aria-label="搜索文章标题"
             value={keyword}
             onChange={(e) => handleKeywordChange(e.target.value)}
+          />
+          <Select
+            className="blog-filter"
+            mode="multiple"
+            allowClear
+            placeholder="选择标签"
+            options={tagOptions}
+            value={selectedTags}
+            onChange={handleTagChange}
           />
           <Select<PublishFilter>
             className="blog-filter"
@@ -253,9 +270,9 @@ const BlogList = () => {
           pageSize: pagination.pageSize,
           total: pagination.total,
           showSizeChanger: false,
-          // 总数已经在工具栏显示，分页里不再重复一遍
+          showTotal: (total) => `共 ${total} 条`,
           onChange: (page) =>
-            void fetchData({ page, keyword, filter: publishFilter }),
+            void fetchData({ page, keyword, filter: publishFilter, tags: selectedTags }),
         }}
       />
 

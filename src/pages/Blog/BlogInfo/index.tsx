@@ -95,8 +95,8 @@ const BlogInfo = () => {
   const loadTags = useCallback(async () => {
     setTagsLoading(true);
     try {
-      const res = await TagService.getTagList({ page: 1, page_size: 200 });
-      if (res.code === 200) setTags(res.data?.list ?? []);
+      const res = await TagService.getAllTags();
+      if (res.code === 200) setTags(res.data ?? []);
     } catch {
       // 标签加载失败不影响写作，只是选不了标签
     } finally {
